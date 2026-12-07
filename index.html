@@ -1,0 +1,2329 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نُوا هوم | NOVA HOME — معماری مدرن آشپزخانه و خانه هوشمند</title>
+
+    <!-- فونت فارسی وزیرمتن با بارگذاری سریع -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: 'var(--gold)',
+                        goldLight: 'var(--gold-light)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== ۱. متغیرهای تم (آبسیدین لوکس / آلاباستر روشن) ==================== */
+        :root,
+        [data-theme="dark"] {
+            --bg-page: #08090C;
+            --bg-card: #121419;
+            --bg-elevated: #181B22;
+            --bg-glass: rgba(15, 17, 22, 0.84);
+            --text-main: #F5F5F7;
+            --text-muted: #989CA6;
+            --border-soft: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(212, 175, 55, 0.42);
+            --gold: #D4AF37;
+            --gold-light: #E5C158;
+            --gold-ink: #08090C;
+            --gold-soft: rgba(212, 175, 55, 0.14);
+            --shadow-card: 0 24px 50px -18px rgba(0, 0, 0, 0.72);
+            --shadow-float: 0 30px 70px -16px rgba(0, 0, 0, 0.85);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #F7F5F0;
+            --bg-card: #FFFFFF;
+            --bg-elevated: #EEECE4;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --text-main: #141519;
+            --text-muted: #5F636E;
+            --border-soft: rgba(20, 21, 25, 0.09);
+            --border-gold: rgba(181, 145, 43, 0.42);
+            --gold: #B5912B;
+            --gold-light: #CCA53B;
+            --gold-ink: #FFFFFF;
+            --gold-soft: rgba(181, 145, 43, 0.13);
+            --shadow-card: 0 18px 42px -16px rgba(20, 21, 25, 0.09);
+            --shadow-float: 0 24px 56px -16px rgba(20, 21, 25, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bg-page { background-color: var(--bg-page); }
+        .bg-card { background-color: var(--bg-card); }
+        .bg-elevated { background-color: var(--bg-elevated); }
+        .bg-glass { background-color: var(--bg-glass); }
+        .text-main { color: var(--text-main); }
+        .text-muted { color: var(--text-muted); }
+        .border-soft { border-color: var(--border-soft); }
+        .border-gold { border-color: var(--border-gold); }
+        .bg-gold-soft { background-color: var(--gold-soft); }
+        .shadow-card { box-shadow: var(--shadow-card); }
+        .shadow-float { box-shadow: var(--shadow-float); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--gold-ink);
+        }
+
+        /* ==================== ۲. انیمیشن‌ها و جلوه‌های لوکس ==================== */
+        .spring-btn {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease,
+                        box-shadow 0.25s ease;
+        }
+        .spring-btn:active { transform: scale(0.95); }
+
+        .luxury-card {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.38s ease;
+        }
+        .luxury-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-gold);
+            box-shadow: 0 26px 56px -18px rgba(212, 175, 55, 0.14);
+        }
+
+        /* مودال‌ها و کشوها */
+        .overlay-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .overlay-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-panel {
+            transform: translateY(28px) scale(0.97);
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .overlay-backdrop.is-open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        .drawer-panel {
+            transform: translateX(-100%);
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .overlay-backdrop.is-open .drawer-panel {
+            transform: translateX(0);
+        }
+
+        /* داک شناور مقایسه */
+        #compare-dock {
+            transform: translate(-50%, 160%);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+        #compare-dock.is-shown {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* نوتیفیکیشن شناور (Toast) */
+        #toast-bar {
+            transform: translate(-50%, 160%);
+            opacity: 0;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #toast-bar.is-shown {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* کارت گارانتی متالیک */
+        .warranty-metal {
+            background: radial-gradient(circle at 85% 15%, rgba(229, 193, 88, 0.22), transparent 55%),
+                        linear-gradient(135deg, #16181F 0%, #0B0C10 55%, #1A1610 100%);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 24px 60px -15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* پس‌زمینه استودیویی fallback برای تصاویر */
+        .img-fallback {
+            background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.16), transparent 62%),
+                        linear-gradient(145deg, #181B22 0%, #0C0E12 100%);
+        }
+
+        input[type="range"] {
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="selection:bg-[var(--gold)] selection:text-[var(--gold-ink)]">
+
+    <!-- ==================== ۱. نوار ناوبری شیشه‌ای چسبان بالا ==================== -->
+    <div class="fixed top-3 sm:top-4 inset-x-0 z-40 px-3 sm:px-6 pointer-events-none">
+        <header class="max-w-7xl mx-auto pointer-events-auto bg-glass backdrop-blur-xl border border-soft rounded-full px-3.5 sm:px-5 py-2 shadow-float flex items-center justify-between gap-2">
+            <!-- برند -->
+            <a href="#top" class="flex items-center gap-2.5 shrink-0">
+                <span class="w-9 h-9 rounded-full btn-gold flex items-center justify-center font-black text-base shadow-sm">ن</span>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-base sm:text-lg font-black tracking-tight text-main">نُوا هوم</span>
+                    <span class="text-[10px] tracking-[0.22em] text-gold font-semibold uppercase hidden sm:block" dir="ltr">NOVA HOME</span>
+                </div>
+            </a>
+
+            <!-- لینک‌های دسترسی سریع دسکتاپ -->
+            <nav class="hidden lg:flex items-center gap-1 text-xs xl:text-sm font-semibold text-muted">
+                <a href="#catalog" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors">محصولات</a>
+                <button type="button" onclick="openStudioTab('fit')" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors cursor-pointer">ابزارهای هوشمند</button>
+                <button type="button" onclick="openStudioTab('compare')" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors cursor-pointer">مقایسه</button>
+                <button type="button" onclick="openStudioTab('bundle')" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors cursor-pointer">پکیج‌ساز</button>
+                <button type="button" onclick="openStudioTab('installment')" class="px-3.5 py-2 rounded-full hover:text-main hover:bg-elevated transition-colors cursor-pointer">اقساط</button>
+            </nav>
+
+            <!-- ابزارها: جستجو، تم، علاقه‌مندی، سبد خرید -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="focusSearch()" aria-label="جستجو" title="جستجوی محصول"
+                    class="spring-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-card border border-soft text-main hover:border-gold flex items-center justify-center cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+                    </svg>
+                </button>
+
+                <button id="theme-toggle" type="button" aria-label="تغییر تم" title="تم تاریک لوکس / روشن آلاباستر"
+                    class="spring-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-card border border-soft text-main hover:border-gold flex items-center justify-center cursor-pointer">
+                    <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="openWishlistDrawer()" aria-label="علاقه‌مندی‌ها" title="لیست علاقه‌مندی‌ها"
+                    class="spring-btn relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-card border border-soft text-main hover:border-gold flex items-center justify-center cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                    </svg>
+                    <span id="wish-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">۰</span>
+                </button>
+
+                <button type="button" onclick="openCartDrawer()"
+                    class="spring-btn flex items-center gap-2 rounded-full btn-gold text-xs sm:text-sm font-extrabold px-3.5 sm:px-4 py-2 sm:py-2.5 cursor-pointer shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                    <span class="hidden sm:inline">سبد خرید</span>
+                    <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-black/20 text-[11px] font-bold flex items-center justify-center">۰</span>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <main id="top" class="pt-20 sm:pt-24">
+        <!-- ==================== ۲. بخش هیرو ادیتوریال لوکس ==================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
+            <div class="relative rounded-[28px] sm:rounded-[34px] overflow-hidden border border-soft shadow-float bg-[#08090C] min-h-[480px] sm:min-h-[540px] flex items-end">
+                <div class="absolute inset-0 img-fallback">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
+                         onerror="this.style.display='none';"
+                         alt="آشپزخانه هوشمند و لوکس نُوا هوم"
+                         class="w-full h-full object-cover opacity-48">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#08090C] via-[#08090C]/72 to-[#08090C]/20"></div>
+                    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#D4AF37]/16 blur-3xl pointer-events-none"></div>
+                </div>
+
+                <div class="relative z-10 w-full p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                    <div class="lg:col-span-8 space-y-5 text-[#F5F5F7]">
+                        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-4 py-1.5 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-[#D4AF37]"></span>
+                            <span>نمایشگاه آنلاین لوازم خانگی مدرن • نسخه VIP 2026</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.18] tracking-tight">
+                            معماری مدرنِ آشپزخانه
+                            <br>
+                            و <span class="text-[#E5C158]">خانه هوشمند</span>
+                        </h1>
+
+                        <p class="text-white/75 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+                            کلکسیونی دست‌چین‌شده از میله، بوش، دایسون، دلونگی، اسمگ و ال‌جی سیگنچر؛ همراه با استودیوی هوشمند چک‌کننده ابعاد کابینت، پکیج‌ساز تخفیف‌دار، شبیه‌ساز سطح صدا و گارانتی دیجیتال VIP.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#catalog"
+                               class="spring-btn inline-flex items-center gap-2 rounded-full btn-gold text-sm sm:text-base font-black px-7 py-3.5 shadow-md">
+                                <span>مشاهده کلکسیون</span>
+                                <span>↓</span>
+                            </a>
+                            <button type="button" onclick="openStudioTab('advisor')"
+                               class="spring-btn inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white text-sm sm:text-base font-bold px-6 py-3.5 hover:bg-white/15 cursor-pointer">
+                                <span>✦ مشاور هوشمند خرید</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- سه نشان اعتماد VIP -->
+                    <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-2.5 text-[#F5F5F7]">
+                        <div class="rounded-2xl bg-white/8 backdrop-blur-md border border-white/10 p-3.5 flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-[#D4AF37]/20 text-[#E5C158] flex items-center justify-center shrink-0 text-base">✦</span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-bold truncate">نصب VIP رایگان</div>
+                                <div class="text-[11px] text-white/60 hidden sm:block">توسط تکنسین رسمی برند</div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-white/8 backdrop-blur-md border border-white/10 p-3.5 flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-[#D4AF37]/20 text-[#E5C158] flex items-center justify-center shrink-0 text-base">✓</span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-bold truncate">گارانتی دیجیتال</div>
+                                <div class="text-[11px] text-white/60 hidden sm:block">۳۶ ماه با سریال اختصاصی</div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-white/8 backdrop-blur-md border border-white/10 p-3.5 flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-xl bg-[#D4AF37]/20 text-[#E5C158] flex items-center justify-center shrink-0 text-base">⚡</span>
+                            <div class="min-w-0">
+                                <div class="text-xs sm:text-sm font-bold truncate">اقساط بدون کارمزد</div>
+                                <div class="text-[11px] text-white/60 hidden sm:block">طرح ۶ ماهه ویژه نُوا هوم</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ۳. کلکسیون محصولات با انتخابگر رنگ، فیلتر و علاقه‌مندی ==================== -->
+        <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-block rounded-full bg-gold-soft text-gold text-xs font-bold px-3.5 py-1 mb-2">کلکسیون منتخب نُوا هوم</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-main">تجهیزات هوشمند آشپزخانه و منزل</h2>
+                </div>
+                <div class="text-xs sm:text-sm text-muted">
+                    نمایش <strong id="match-count" class="text-gold font-extrabold">۸</strong> محصول • کدهای تخفیف: <strong class="text-main" dir="ltr">NOVA10</strong> و <strong class="text-gold" dir="ltr">VIP15</strong>
+                </div>
+            </div>
+
+            <!-- پنل فیلترهای هوشمند -->
+            <div class="rounded-[24px] bg-card border border-soft p-4 sm:p-5 shadow-card mb-7 space-y-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
+                    <div class="lg:col-span-5 relative">
+                        <svg class="w-4 h-4 text-muted absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+                        </svg>
+                        <input id="search-input" type="text" placeholder="جستجوی نام محصول یا برند (میله، بوش، دایسون، اسمگ)..."
+                            class="w-full rounded-full bg-elevated border border-transparent focus:border-gold focus:bg-page pr-11 pl-4 py-3 text-sm text-main placeholder:text-muted/70 focus:outline-none transition-colors">
+                    </div>
+
+                    <div class="lg:col-span-4 rounded-2xl bg-elevated/80 border border-soft px-4 py-2.5">
+                        <div class="flex items-center justify-between text-xs mb-1">
+                            <span class="text-muted">حداکثر بودجه:</span>
+                            <strong id="budget-label" class="text-gold font-extrabold">تا ۱۶۰ میلیون تومان</strong>
+                        </div>
+                        <input id="budget-slider" type="range" min="25" max="160" step="5" value="160" class="w-full h-1.5">
+                    </div>
+
+                    <div class="lg:col-span-3 flex items-center gap-2">
+                        <label for="sort-select" class="text-xs text-muted shrink-0">مرتب‌سازی:</label>
+                        <select id="sort-select"
+                            class="w-full rounded-full bg-elevated border border-transparent focus:border-gold px-4 py-3 text-xs sm:text-sm font-semibold text-main focus:outline-none cursor-pointer">
+                            <option value="featured">جدیدترین</option>
+                            <option value="bestseller">پرفروش‌ترین</option>
+                            <option value="price-asc">ارزان‌ترین</option>
+                            <option value="price-desc">گران‌ترین</option>
+                            <option value="quietest">بی‌صداترین (کمترین dB)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- تب‌های دسته‌بندی -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <button type="button" onclick="setCategory('all')" data-cat="all"
+                        class="cat-pill spring-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-bold btn-gold cursor-pointer">همه</button>
+                    <button type="button" onclick="setCategory('آشپزخانه هوشمند')" data-cat="آشپزخانه هوشمند"
+                        class="cat-pill spring-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-elevated text-muted hover:text-main cursor-pointer">آشپزخانه هوشمند</button>
+                    <button type="button" onclick="setCategory('قهوه و نوشیدنی')" data-cat="قهوه و نوشیدنی"
+                        class="cat-pill spring-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-elevated text-muted hover:text-main cursor-pointer">قهوه و نوشیدنی</button>
+                    <button type="button" onclick="setCategory('شستشو و نظافت')" data-cat="شستشو و نظافت"
+                        class="cat-pill spring-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-elevated text-muted hover:text-main cursor-pointer">شستشو و نظافت</button>
+                    <button type="button" onclick="setCategory('سرمایشی و توکار')" data-cat="سرمایشی و توکار"
+                        class="cat-pill spring-btn shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-elevated text-muted hover:text-main cursor-pointer">سرمایشی و توکار</button>
+                </div>
+
+                <!-- چیپ‌های برند -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-soft">
+                    <span class="text-xs text-muted shrink-0 ml-1">برند:</span>
+                    <button type="button" onclick="setBrand('all')" data-brand="all"
+                        class="brand-pill spring-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold bg-gold-soft text-gold border border-gold cursor-pointer">همه برندها</button>
+                    <button type="button" onclick="setBrand('Miele')" data-brand="Miele" class="brand-pill spring-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-elevated text-muted hover:text-main border border-transparent cursor-pointer" dir="ltr">Miele</button>
+                    <button type="button" onclick="setBrand('Bosch')" data-brand="Bosch" class="brand-pill spring-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-elevated text-muted hover:text-main border border-transparent cursor-pointer" dir="ltr">Bosch</button>
+                    <button type="button" onclick="setBrand('Smeg')" data-brand="Smeg" class="brand-pill spring-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-elevated text-muted hover:text-main border border-transparent cursor-pointer" dir="ltr">Smeg</button>
+                    <button type="button" onclick="setBrand('Dyson')" data-brand="Dyson" class="brand-pill spring-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-elevated text-muted hover:text-main border border-transparent cursor-pointer" dir="ltr">Dyson</button>
+                    <button type="button" onclick="setBrand('De\'Longhi')" data-brand="De'Longhi" class="brand-pill spring-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-elevated text-muted hover:text-main border border-transparent cursor-pointer" dir="ltr">De'Longhi</button>
+                    <button type="button" onclick="setBrand('LG Signature')" data-brand="LG Signature" class="brand-pill spring-btn shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-elevated text-muted hover:text-main border border-transparent cursor-pointer" dir="ltr">LG Signature</button>
+                </div>
+            </div>
+
+            <!-- گرید ۸ محصول -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+            <!-- حالت خالی بودن جستجو -->
+            <div id="empty-state" class="hidden rounded-[24px] bg-card border border-soft p-12 text-center space-y-3">
+                <div class="text-4xl">🔍</div>
+                <h3 class="text-base font-bold text-main">محصولی با این فیلترها پیدا نشد</h3>
+                <button type="button" onclick="resetFilters()" class="spring-btn rounded-full btn-gold text-xs font-extrabold px-6 py-2.5 cursor-pointer">
+                    نمایش همه محصولات
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== ۴. استودیوی یکپارچه ابزارهای هوشمند نُوا (۶ ابزار در یک پنل شیک) ==================== -->
+        <section id="smart-studio" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <div class="rounded-[28px] sm:rounded-[34px] bg-card border border-soft shadow-float overflow-hidden">
+                <!-- هدر استودیو و تب‌های دسترسی سریع -->
+                <div class="p-5 sm:p-8 border-b border-soft bg-elevated/45 space-y-5">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+                        <div>
+                            <span class="inline-block rounded-full bg-gold-soft text-gold text-xs font-bold px-3.5 py-1 mb-2">استودیوی مهندسی و خرید هوشمند</span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-main">استودیوی ابزارهای هوشمند نُوا</h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-muted">تمام ابزارهای تخصصی انتخاب، اندازه‌گیری، صرفه‌جویی و اقساط در یک فضای یکپارچه</p>
+                    </div>
+
+                    <!-- نوار تب‌های کپسولی -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+                        <button type="button" onclick="switchStudioTab('fit')" data-tab="fit"
+                            class="studio-tab spring-btn shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-bold btn-gold cursor-pointer">
+                            📐 چک‌کننده ابعاد کابینت
+                        </button>
+                        <button type="button" onclick="switchStudioTab('bundle')" data-tab="bundle"
+                            class="studio-tab spring-btn shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">
+                            🎁 پکیج‌ساز هوشمند (۱۲٪ تخفیف)
+                        </button>
+                        <button type="button" onclick="switchStudioTab('savings')" data-tab="savings"
+                            class="studio-tab spring-btn shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">
+                            ⚡ صرفه‌جویی برق و آب
+                        </button>
+                        <button type="button" onclick="switchStudioTab('advisor')" data-tab="advisor"
+                            class="studio-tab spring-btn shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">
+                            ✦ مشاور هوشمند خرید
+                        </button>
+                        <button type="button" onclick="switchStudioTab('compare')" data-tab="compare"
+                            class="studio-tab spring-btn shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">
+                            ⚖️ مقایسه فنی
+                        </button>
+                        <button type="button" onclick="switchStudioTab('installment')" data-tab="installment"
+                            class="studio-tab spring-btn shrink-0 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold bg-card border border-soft text-muted hover:text-main cursor-pointer">
+                            💳 محاسبه‌گر اقساط
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بدنه تب‌ها -->
+                <div class="p-5 sm:p-8">
+
+                    <!-- ========== تب ۱: چک‌کننده ابعاد آشپزخانه (Fit Checker) ========== -->
+                    <div id="tab-panel-fit" class="studio-panel space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2">
+                                <div class="flex justify-between text-xs sm:text-sm font-bold">
+                                    <span class="text-main">عرض فضای خالی (Width)</span>
+                                    <span id="fit-w-val" class="text-gold">۹۵ سانتی‌متر</span>
+                                </div>
+                                <input id="fit-w" type="range" min="30" max="120" value="95" oninput="renderFitChecker()" class="w-full">
+                            </div>
+                            <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2">
+                                <div class="flex justify-between text-xs sm:text-sm font-bold">
+                                    <span class="text-main">عمق کابینت (Depth)</span>
+                                    <span id="fit-d-val" class="text-gold">۷۵ سانتی‌متر</span>
+                                </div>
+                                <input id="fit-d" type="range" min="30" max="100" value="75" oninput="renderFitChecker()" class="w-full">
+                            </div>
+                            <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2">
+                                <div class="flex justify-between text-xs sm:text-sm font-bold">
+                                    <span class="text-main">ارتفاع فضا (Height)</span>
+                                    <span id="fit-h-val" class="text-gold">۱۸۵ سانتی‌متر</span>
+                                </div>
+                                <input id="fit-h" type="range" min="35" max="220" value="185" oninput="renderFitChecker()" class="w-full">
+                            </div>
+                        </div>
+
+                        <div id="fit-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+                    </div>
+
+                    <!-- ========== تب ۲: پکیج‌ساز هوشمند (Bundle Builder) ========== -->
+                    <div id="tab-panel-bundle" class="studio-panel hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4" id="bundle-slots"></div>
+
+                            <div class="lg:col-span-4 rounded-[24px] bg-elevated/80 border border-gold p-5 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-base font-black text-main">خلاصه پکیج اختصاصی</h3>
+                                    <span class="rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold px-3 py-1">۱۲٪ تخفیف</span>
+                                </div>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex justify-between text-muted"><span>جمع قیمت تکی:</span><span id="bnd-orig">۰ تومان</span></div>
+                                    <div class="flex justify-between text-emerald-400 font-bold"><span>سود شما از پکیج (۱۲٪):</span><span id="bnd-save">۰ تومان</span></div>
+                                    <div class="flex justify-between text-base font-black text-main pt-2.5 border-t border-soft">
+                                        <span>مبلغ نهایی پکیج:</span>
+                                        <span id="bnd-final" class="text-gold">۰ تومان</span>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addBundleToCart()"
+                                    class="spring-btn w-full rounded-full btn-gold text-xs sm:text-sm font-black py-3.5 cursor-pointer shadow-md">
+                                    افزودن کل پکیج به سبد خرید
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== تب ۳: ماشین‌حساب صرفه‌جویی برق و آب ========== -->
+                    <div id="tab-panel-savings" class="studio-panel hidden space-y-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <div class="lg:col-span-5 space-y-5">
+                                <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2.5">
+                                    <div class="flex justify-between text-xs sm:text-sm font-bold">
+                                        <span class="text-main">تعداد اعضای خانواده</span>
+                                        <span id="sav-fam-val" class="text-gold">۴ نفر</span>
+                                    </div>
+                                    <input id="sav-fam" type="range" min="1" max="6" value="4" oninput="renderSavings()" class="w-full">
+                                    <div class="flex justify-between text-[11px] text-muted"><span>۱ نفر</span><span>۳ نفر</span><span>۶+ نفر</span></div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <span class="block text-xs font-bold text-main">رده انرژی دستگاه‌های فعلی شما:</span>
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <button type="button" onclick="setOldGrade('old')" data-grade="old"
+                                            class="grade-btn spring-btn rounded-2xl p-3.5 text-center border text-xs font-bold btn-gold border-transparent cursor-pointer">
+                                            قدیمی (رده B / C)
+                                        </button>
+                                        <button type="button" onclick="setOldGrade('mid')" data-grade="mid"
+                                            class="grade-btn spring-btn rounded-2xl p-3.5 text-center border text-xs font-bold bg-elevated border-soft text-main cursor-pointer">
+                                            معمولی (رده A)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2">
+                                    <div class="text-xs text-muted">صرفه‌جویی سالانه برق</div>
+                                    <div id="sav-kwh" class="text-2xl font-black text-gold">۰ کیلووات‌ساعت</div>
+                                    <div class="h-2 rounded-full bg-card overflow-hidden"><div id="sav-kwh-bar" class="h-full bg-[var(--gold)] rounded-full transition-all duration-500"></div></div>
+                                </div>
+                                <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2">
+                                    <div class="text-xs text-muted">صرفه‌جویی سالانه آب</div>
+                                    <div id="sav-water" class="text-2xl font-black text-sky-400">۰ لیتر</div>
+                                    <div class="h-2 rounded-full bg-card overflow-hidden"><div id="sav-water-bar" class="h-full bg-sky-400 rounded-full transition-all duration-500"></div></div>
+                                </div>
+                                <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2">
+                                    <div class="text-xs text-muted">کاهش انتشار کربن (CO₂)</div>
+                                    <div id="sav-co2" class="text-2xl font-black text-emerald-400">۰ کیلوگرم</div>
+                                    <div class="h-2 rounded-full bg-card overflow-hidden"><div id="sav-co2-bar" class="h-full bg-emerald-400 rounded-full transition-all duration-500"></div></div>
+                                </div>
+                                <div class="rounded-2xl bg-gold-soft border border-gold p-4 space-y-1">
+                                    <div class="text-xs text-gold font-bold">صرفه‌جویی تخمینی قبض در سال</div>
+                                    <div id="sav-money" class="text-xl sm:text-2xl font-black text-main pt-1">۰ تومان</div>
+                                    <div class="text-[11px] text-muted">با استاندارد A+++ نُوا هوم</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========== تب ۴: مشاور هوشمند خرید (آزمون ۳ مرحله‌ای) ========== -->
+                    <div id="tab-panel-advisor" class="studio-panel hidden">
+                        <div id="advisor-box" class="max-w-2xl mx-auto space-y-5"></div>
+                    </div>
+
+                    <!-- ========== تب ۵: مقایسه فنی دو محصول کنار هم ========== -->
+                    <div id="tab-panel-compare" class="studio-panel hidden space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="cmp-select-a" class="text-xs font-bold text-gold">محصول اول</label>
+                                <select id="cmp-select-a" onchange="renderComparison()"
+                                    class="w-full rounded-2xl bg-elevated border border-soft focus:border-gold px-4 py-3 text-xs sm:text-sm font-bold text-main focus:outline-none cursor-pointer"></select>
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="cmp-select-b" class="text-xs font-bold text-gold">محصول دوم</label>
+                                <select id="cmp-select-b" onchange="renderComparison()"
+                                    class="w-full rounded-2xl bg-elevated border border-soft focus:border-gold px-4 py-3 text-xs sm:text-sm font-bold text-main focus:outline-none cursor-pointer"></select>
+                            </div>
+                        </div>
+                        <div id="comparison-board" class="space-y-5"></div>
+                    </div>
+
+                    <!-- ========== تب ۶: محاسبه‌گر خرید اقساطی ========== -->
+                    <div id="tab-panel-installment" class="studio-panel hidden">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                            <div class="lg:col-span-6 space-y-5">
+                                <div class="space-y-3">
+                                    <label for="inst-product" class="block text-xs font-bold text-main">انتخاب محصول از کلکسیون</label>
+                                    <select id="inst-product" onchange="onInstProductChange()"
+                                        class="w-full rounded-2xl bg-elevated border border-soft focus:border-gold px-4 py-3 text-xs sm:text-sm font-bold text-main focus:outline-none cursor-pointer"></select>
+                                    <div>
+                                        <label for="inst-custom-amount" class="block text-xs text-muted mb-1">یا مبلغ دلخواه (تومان):</label>
+                                        <input id="inst-custom-amount" type="number" step="500000" min="5000000" oninput="onInstCustomInput()" dir="ltr"
+                                            class="w-full rounded-2xl bg-elevated border border-soft focus:border-gold px-4 py-3 text-sm font-bold text-main focus:outline-none">
+                                    </div>
+                                </div>
+
+                                <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-2">
+                                    <div class="flex justify-between text-xs sm:text-sm font-bold">
+                                        <span class="text-main">درصد پیش‌پرداخت</span>
+                                        <span id="inst-down-pct-label" class="text-gold">۳۰٪</span>
+                                    </div>
+                                    <input id="inst-down-slider" type="range" min="20" max="60" step="5" value="30" oninput="calculateInstallment()" class="w-full">
+                                </div>
+
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <button type="button" onclick="setInstMonths(6)" data-months="6" class="inst-month-btn spring-btn rounded-2xl py-3 px-2 text-center border text-xs font-bold cursor-pointer">
+                                        <div>۶ ماهه</div><div class="text-[10px] opacity-80">بدون کارمزد</div>
+                                    </button>
+                                    <button type="button" onclick="setInstMonths(12)" data-months="12" class="inst-month-btn spring-btn rounded-2xl py-3 px-2 text-center border text-xs font-bold cursor-pointer">
+                                        <div>۱۲ ماهه</div><div class="text-[10px] opacity-80">۱.۵٪ ماهانه</div>
+                                    </button>
+                                    <button type="button" onclick="setInstMonths(18)" data-months="18" class="inst-month-btn spring-btn rounded-2xl py-3 px-2 text-center border text-xs font-bold cursor-pointer">
+                                        <div>۱۸ ماهه</div><div class="text-[10px] opacity-80">۱.۷٪ ماهانه</div>
+                                    </button>
+                                    <button type="button" onclick="setInstMonths(24)" data-months="24" class="inst-month-btn spring-btn rounded-2xl py-3 px-2 text-center border text-xs font-bold cursor-pointer">
+                                        <div>۲۴ ماهه</div><div class="text-[10px] opacity-80">۱.۹٪ ماهانه</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-6 rounded-[24px] bg-elevated/70 border border-soft p-5 sm:p-6 space-y-5">
+                                <div class="flex items-center justify-between border-b border-soft pb-4">
+                                    <div>
+                                        <div class="text-xs text-muted">قسط ماهانه شما</div>
+                                        <div id="inst-monthly" class="text-2xl sm:text-3xl font-black text-gold mt-1">۰ تومان</div>
+                                    </div>
+                                    <span id="inst-badge" class="rounded-full bg-gold-soft text-gold text-xs font-bold px-3.5 py-1.5">طرح ۶ ماهه VIP</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div class="rounded-2xl bg-card border border-soft p-3">
+                                        <div class="text-[11px] text-muted">پیش‌پرداخت</div>
+                                        <div id="inst-down-val" class="text-sm font-black text-main mt-1">۰ تومان</div>
+                                    </div>
+                                    <div class="rounded-2xl bg-card border border-soft p-3">
+                                        <div class="text-[11px] text-muted">کارمزد</div>
+                                        <div id="inst-fee-val" class="text-sm font-black text-emerald-400 mt-1">۰ تومان</div>
+                                    </div>
+                                    <div class="rounded-2xl bg-card border border-soft p-3">
+                                        <div class="text-[11px] text-muted">مجموع پرداختی</div>
+                                        <div id="inst-total-val" class="text-sm font-black text-main mt-1">۰ تومان</div>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="addInstallmentPlanToCart()"
+                                    class="spring-btn w-full rounded-full btn-gold text-sm font-black py-3.5 cursor-pointer shadow-md">
+                                    افزودن به سبد خرید با این طرح اقساطی
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ۵. فوتر لوکس ==================== -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-28 md:pb-14">
+        <div class="rounded-[28px] bg-card border border-soft p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full btn-gold flex items-center justify-center font-black text-xs">ن</span>
+                    <span class="text-xl font-black text-main">نُوا هوم</span>
+                    <span class="text-xs tracking-[0.2em] text-gold font-bold" dir="ltr">NOVA HOME</span>
+                </div>
+                <p class="text-xs text-muted">نمایشگاه تخصصی لوازم خانگی مدرن و آشپزخانه هوشمند • تهران، بلوار فرشته</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-muted">
+                <span>کدهای تخفیف: <strong class="text-main" dir="ltr">NOVA10</strong> و <strong class="text-gold" dir="ltr">VIP15</strong></span>
+                <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="text-gold font-bold cursor-pointer">بالای صفحه ↑</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ۶. نوار ناوبری شناور پایینی موبایل (One-Thumb Access) ==================== -->
+    <nav class="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-glass backdrop-blur-xl border border-soft shadow-float px-2 py-1.5 grid grid-cols-5 gap-1 text-[10px] font-bold">
+        <a href="#top" class="flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-gold">
+            <span class="text-base leading-none mb-0.5">⌂</span><span>خانه</span>
+        </a>
+        <a href="#catalog" class="flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-gold">
+            <span class="text-base leading-none mb-0.5">◈</span><span>محصولات</span>
+        </a>
+        <button type="button" onclick="openStudioTab('fit')" class="flex flex-col items-center justify-center py-1.5 rounded-full text-gold cursor-pointer">
+            <span class="text-base leading-none mb-0.5">✦</span><span>ابزارها</span>
+        </button>
+        <button type="button" onclick="openWishlistDrawer()" class="relative flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-gold cursor-pointer">
+            <span class="text-base leading-none mb-0.5">♡</span><span>علاقه‌مندی</span>
+            <span id="mob-wish-badge" class="hidden absolute top-0.5 right-3 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] flex items-center justify-center">۰</span>
+        </button>
+        <button type="button" onclick="openCartDrawer()" class="relative flex flex-col items-center justify-center py-1.5 rounded-full text-muted hover:text-gold cursor-pointer">
+            <span class="text-base leading-none mb-0.5">🛍</span><span>سبد</span>
+            <span id="mob-cart-badge" class="absolute top-0.5 right-3 min-w-[16px] h-4 px-1 rounded-full btn-gold text-[9px] flex items-center justify-center">۰</span>
+        </button>
+    </nav>
+
+    <!-- ==================== ۷. داک شناور مقایسه ==================== -->
+    <div id="compare-dock" class="fixed bottom-20 md:bottom-5 left-1/2 z-40 w-[92%] max-w-xl rounded-full bg-glass backdrop-blur-xl border border-gold px-4 py-2.5 shadow-float flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-main truncate">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--gold)] shrink-0"></span>
+            <span id="dock-text" class="truncate">۱ محصول برای مقایسه انتخاب شد</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openStudioTab('compare')" class="spring-btn rounded-full btn-gold text-xs font-extrabold px-4 py-2 cursor-pointer">مشاهده مقایسه</button>
+            <button type="button" onclick="clearCompareList()" class="w-8 h-8 rounded-full bg-elevated text-muted hover:text-main text-xs cursor-pointer">✕</button>
+        </div>
+    </div>
+
+    <!-- ==================== ۸. مودال جزئیات محصول + شبیه‌ساز سطح صدا ==================== -->
+    <div id="product-modal" class="overlay-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+        <div onclick="closeProductModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+        <div class="modal-panel relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-[28px] sm:rounded-[30px] bg-card border border-soft shadow-float">
+            <button type="button" onclick="closeProductModal()" aria-label="بستن"
+                class="spring-btn absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-elevated border border-soft text-main flex items-center justify-center cursor-pointer">✕</button>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-5 relative h-60 md:h-auto img-fallback overflow-hidden">
+                    <img id="pm-img" src="" alt="" onerror="this.style.display='none';" class="w-full h-full object-cover">
+                    <span id="pm-energy" class="absolute top-4 right-4 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-emerald-400 text-xs font-bold px-3 py-1" dir="ltr">A+++</span>
+                </div>
+
+                <div class="md:col-span-7 p-5 sm:p-7 space-y-4">
+                    <div>
+                        <div class="flex items-center gap-2 text-xs text-gold font-bold mb-1">
+                            <span id="pm-brand" dir="ltr"></span><span>•</span><span id="pm-cat"></span>
+                        </div>
+                        <h3 id="pm-name" class="text-xl sm:text-2xl font-black text-main leading-snug"></h3>
+                        <p id="pm-warranty" class="text-xs text-muted mt-1"></p>
+                    </div>
+
+                    <!-- انتخابگر رنگ و فینیش -->
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold text-main">رنگ و فینیش: <span id="pm-finish-label" class="text-gold"></span></div>
+                        <div id="pm-finishes" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- شبیه‌ساز سطح صدا (Noise Level Visualizer) -->
+                    <div class="rounded-2xl bg-elevated/80 border border-soft p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold text-main">🔊 شبیه‌ساز سطح صدا</span>
+                            <div class="flex items-center gap-2">
+                                <span id="pm-db-num" class="font-bold text-gold">۴۲ دسی‌بل</span>
+                                <span id="pm-db-badge" class="rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5">فوق‌العاده بی‌صدا</span>
+                            </div>
+                        </div>
+                        <div class="relative h-2.5 rounded-full bg-card overflow-hidden border border-soft">
+                            <div id="pm-db-bar" class="h-full rounded-full transition-all duration-500" style="width: 50%; background: linear-gradient(90deg, #10b981, #d4af37);"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-muted">
+                            <span>کتابخانه (۳۰ dB)</span>
+                            <span>باران ملایم (۴۵ dB)</span>
+                            <span>مکالمه معمولی (۶۰ dB)</span>
+                        </div>
+                    </div>
+
+                    <!-- مشخصات فنی + ابعاد -->
+                    <div id="pm-specs" class="grid grid-cols-2 gap-2 text-xs"></div>
+
+                    <div class="pt-3 border-t border-soft space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-muted">قیمت نقدی:</span>
+                            <span id="pm-price" class="text-xl font-black text-gold"></span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="addModalProductToCart()"
+                                class="spring-btn rounded-full btn-gold text-xs sm:text-sm font-black py-3.5 cursor-pointer">
+                                افزودن به سبد خرید
+                            </button>
+                            <button type="button" onclick="jumpToInstallmentFromModal()"
+                                class="spring-btn rounded-full bg-elevated border border-soft hover:border-gold text-main text-xs sm:text-sm font-bold py-3.5 cursor-pointer">
+                                محاسبه اقساط
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ۹. کشوی علاقه‌مندی‌ها (Wishlist Drawer) ==================== -->
+    <div id="wishlist-drawer" class="overlay-backdrop fixed inset-0 z-50 flex justify-end">
+        <div onclick="closeWishlistDrawer()" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+        <div class="drawer-panel relative w-full max-w-md h-full bg-card border-r border-soft shadow-float flex flex-col">
+            <div class="p-5 border-b border-soft flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-black text-main">لیست علاقه‌مندی‌ها</h3>
+                    <p id="wish-count-sub" class="text-xs text-muted mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeWishlistDrawer()" class="w-9 h-9 rounded-full bg-elevated text-main flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="wishlist-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== ۱۰. کشوی سبد خرید (Slide-Over Cart) ==================== -->
+    <div id="cart-drawer" class="overlay-backdrop fixed inset-0 z-50 flex justify-end">
+        <div onclick="closeCartDrawer()" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+
+        <div class="drawer-panel relative w-full max-w-md h-full bg-card border-r border-soft shadow-float flex flex-col">
+            <div class="p-5 border-b border-soft flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-black text-main">سبد خرید نُوا هوم</h3>
+                    <p id="cart-count-sub" class="text-xs text-muted mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-elevated text-main flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <div class="px-5 py-3.5 bg-elevated/70 border-b border-soft space-y-2">
+                <div id="vip-ship-msg" class="text-xs font-semibold text-main"></div>
+                <div class="h-2 rounded-full bg-card overflow-hidden border border-soft">
+                    <div id="vip-ship-bar" class="h-full bg-[var(--gold)] rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+
+            <div id="cart-footer" class="p-5 border-t border-soft bg-card space-y-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <input id="promo-input" type="text" placeholder="کد تخفیف (NOVA10 یا VIP15)" dir="ltr"
+                            class="flex-1 rounded-full bg-elevated border border-transparent focus:border-gold px-4 py-2.5 text-xs font-bold text-main uppercase focus:outline-none">
+                        <button type="button" onclick="applyPromo()"
+                            class="spring-btn rounded-full bg-page border border-soft hover:border-gold text-main text-xs font-bold px-4 py-2.5 cursor-pointer">اعمال</button>
+                    </div>
+                    <p id="promo-msg" class="hidden text-[11px] font-bold px-2"></p>
+                </div>
+
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-between text-muted"><span>جمع کل کالاها</span><span id="c-subtotal"></span></div>
+                    <div id="c-disc-row" class="hidden flex justify-between text-emerald-400 font-bold">
+                        <span id="c-disc-label">تخفیف</span>
+                        <span id="c-disc-val"></span>
+                    </div>
+                    <div class="flex justify-between text-muted"><span>ارسال و نصب VIP</span><span id="c-ship"></span></div>
+                    <div class="flex justify-between text-base font-black text-main pt-2 border-t border-soft">
+                        <span>مبلغ قابل پرداخت</span>
+                        <span id="c-total" class="text-gold"></span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="openCheckoutModal()"
+                    class="spring-btn w-full rounded-full btn-gold text-sm font-black py-3.5 cursor-pointer">
+                    ادامه و ثبت نهایی سفارش ←
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ۱۱. مودال ثبت سفارش + کارت گارانتی دیجیتال (PNG) + رهگیری ارسال VIP ==================== -->
+    <div id="checkout-modal" class="overlay-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+        <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+        <div class="modal-panel relative w-full max-w-xl max-h-[93vh] overflow-y-auto rounded-t-[28px] sm:rounded-[30px] bg-card border border-soft shadow-float p-5 sm:p-7">
+            <!-- فرم ثبت سفارش -->
+            <div id="co-form-view" class="space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-soft">
+                    <h3 class="text-lg font-black text-main">تکمیل اطلاعات ارسال و نصب VIP</h3>
+                    <button type="button" onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-elevated text-main flex items-center justify-center cursor-pointer">✕</button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label for="co-name" class="block text-xs font-semibold text-muted mb-1">نام و نام خانوادگی</label>
+                        <input id="co-name" type="text" placeholder="مثلاً: آرش کاظمی"
+                            class="w-full rounded-2xl bg-elevated border border-transparent focus:border-gold px-4 py-3 text-sm text-main focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="co-phone" class="block text-xs font-semibold text-muted mb-1">شماره تماس</label>
+                        <input id="co-phone" type="tel" placeholder="09123456789" dir="ltr"
+                            class="w-full rounded-2xl bg-elevated border border-transparent focus:border-gold px-4 py-3 text-sm text-main focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="co-address" class="block text-xs font-semibold text-muted mb-1">آدرس دقیق تحویل</label>
+                        <textarea id="co-address" rows="2" placeholder="تهران، خیابان..."
+                            class="w-full rounded-2xl bg-elevated border border-transparent focus:border-gold px-4 py-3 text-sm text-main focus:outline-none resize-none"></textarea>
+                    </div>
+                </div>
+
+                <p id="co-error" class="hidden text-xs font-bold text-rose-400 text-center"></p>
+
+                <div class="rounded-2xl bg-elevated p-4 flex items-center justify-between">
+                    <span class="text-xs text-muted">مبلغ نهایی سفارش:</span>
+                    <span id="co-total-preview" class="text-base font-black text-gold"></span>
+                </div>
+
+                <button type="button" onclick="confirmOrder()"
+                    class="spring-btn w-full rounded-full btn-gold text-sm font-black py-3.5 cursor-pointer">
+                    تایید سفارش و صدور کارت گارانتی دیجیتال
+                </button>
+            </div>
+
+            <!-- صفحه تاییدیه: کارت گارانتی دیجیتال + رهگیری ارسال VIP -->
+            <div id="co-success-view" class="hidden space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold text-gold">سفارش VIP ثبت شد ✓</span>
+                        <h3 class="text-lg font-black text-main">کارت گارانتی دیجیتال نُوا هوم</h3>
+                    </div>
+                    <button type="button" onclick="finishAndReset()" class="w-9 h-9 rounded-full bg-elevated text-main flex items-center justify-center cursor-pointer">✕</button>
+                </div>
+
+                <!-- کارت گارانتی متالیک -->
+                <div class="warranty-metal rounded-[24px] p-5 text-[#F5F5F7] space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full btn-gold flex items-center justify-center font-black text-xs">ن</span>
+                            <span class="font-black text-base">نُوا هوم</span>
+                        </div>
+                        <span class="rounded-full bg-[#D4AF37]/20 text-[#E5C158] text-[10px] font-bold px-3 py-1">۳۶ ماه گارانتی VIP</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <div class="text-white/50 text-[10px]">نام خریدار</div>
+                            <div id="wc-buyer" class="font-bold mt-0.5"></div>
+                        </div>
+                        <div>
+                            <div class="text-white/50 text-[10px]">شماره سریال اختصاصی</div>
+                            <div id="wc-serial" class="font-bold text-[#E5C158] mt-0.5" dir="ltr"></div>
+                        </div>
+                        <div class="col-span-2">
+                            <div class="text-white/50 text-[10px]">اقلام تحت پوشش</div>
+                            <div id="wc-items" class="font-bold mt-0.5 leading-relaxed"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-dashed border-white/15 text-[11px] text-white/65">
+                        <span>نصب و راه‌اندازی رایگان توسط کارشناس رسمی</span>
+                        <span id="wc-total" class="font-bold text-[#E5C158]"></span>
+                    </div>
+                </div>
+
+                <!-- رهگیری ارسال و نصب VIP (۴ مرحله انیمیشنی) -->
+                <div class="rounded-2xl bg-elevated/80 border border-soft p-4 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-main">🚚 رهگیری ارسال و نصب VIP</span>
+                        <button type="button" onclick="advanceDeliveryStage()"
+                            class="spring-btn rounded-full bg-gold-soft text-gold text-[11px] font-bold px-3 py-1 cursor-pointer">
+                            شبیه‌سازی مرحله بعد ←
+                        </button>
+                    </div>
+
+                    <div class="relative pt-1">
+                        <div class="h-1.5 rounded-full bg-card overflow-hidden mb-3">
+                            <div id="tracker-bar" class="h-full bg-[var(--gold)] rounded-full transition-all duration-500" style="width: 25%;"></div>
+                        </div>
+                        <div id="tracker-steps" class="grid grid-cols-4 gap-1 text-center text-[10px]"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button type="button" onclick="downloadWarrantyPNG()"
+                        class="spring-btn rounded-full btn-gold text-xs sm:text-sm font-black py-3.5 cursor-pointer">
+                        دانلود کارت گارانتی (PNG)
+                    </button>
+                    <button type="button" onclick="finishAndReset()"
+                        class="spring-btn rounded-full bg-elevated border border-soft text-main text-xs sm:text-sm font-bold py-3.5 cursor-pointer">
+                        بازگشت به فروشگاه
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نوتیفیکیشن شناور (Toast) -->
+    <div id="toast-bar" class="fixed bottom-20 md:bottom-5 left-1/2 z-[60] rounded-full px-5 py-3 text-xs sm:text-sm font-bold shadow-float flex items-center gap-2 whitespace-nowrap"
+         style="background-color: var(--text-main); color: var(--bg-page);">
+        <span class="text-gold">✦</span>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- ==================== منطق کامل جاوااسکریپت ==================== -->
+    <script>
+        /* ============================================================================
+           ۱. کاتالوگ ۸ محصول لوکس (شامل ابعاد دقیق، دسی‌بل، رنگ‌ها و امتیازات)
+           ============================================================================ */
+        const PRODUCTS = [
+            {
+                id: 'delonghi-eletta',
+                name: 'اسپرسوساز تمام‌اتوماتیک دلونگی Eletta Explore',
+                brand: "De'Longhi",
+                category: 'قهوه و نوشیدنی',
+                price: 48500000,
+                discount: '۸٪',
+                energy: 'A++',
+                db: 52,
+                dims: { w: 26, d: 45, h: 38 },
+                warranty: '۳۶ ماه گارانتی VIP نُوا هوم',
+                rating: 4.9,
+                sales: 96,
+                style: 'dark',
+                finishes: [
+                    { name: 'مشکی مات', hex: '#181A1E' },
+                    { name: 'استیل براق', hex: '#A5ABB5' },
+                    { name: 'شامپاینی', hex: '#D4AF37' }
+                ],
+                img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۱۴۵۰ وات', energy: 'A++', noise: '۵۲ دسی‌بل', wifi: 'اپلیکیشن Coffee Link', origin: 'ایتالیا' },
+                scores: { performance: 95, quietness: 84, efficiency: 90 }
+            },
+            {
+                id: 'lg-signature-instaview',
+                name: 'یخچال فرنچ‌دور ال‌جی Signature InstaView',
+                brand: 'LG Signature',
+                category: 'سرمایشی و توکار',
+                price: 145000000,
+                discount: '',
+                energy: 'A+++',
+                db: 36,
+                dims: { w: 91, d: 74, h: 179 },
+                warranty: '۳۶ ماه گارانتی VIP و ۱۰ سال کمپرسور',
+                rating: 5.0,
+                sales: 74,
+                style: 'dark',
+                finishes: [
+                    { name: 'استیل براق', hex: '#9096A0' },
+                    { name: 'مشکی مات', hex: '#1B1D22' }
+                ],
+                img: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۳۲۰ وات اینورتر', energy: 'A+++', noise: '۳۶ دسی‌بل', wifi: 'LG ThinQ هوشمند', origin: 'کره جنوبی' },
+                scores: { performance: 98, quietness: 97, efficiency: 98 }
+            },
+            {
+                id: 'miele-w1-twindos',
+                name: 'لباسشویی و خشک‌کن هوشمند میله W1 TwinDos',
+                brand: 'Miele',
+                category: 'شستشو و نظافت',
+                price: 98500000,
+                discount: '۵٪',
+                energy: 'A+++',
+                db: 44,
+                dims: { w: 60, d: 64, h: 85 },
+                warranty: '۳۶ ماه گارانتی VIP نُوا هوم',
+                rating: 5.0,
+                sales: 85,
+                style: 'light',
+                finishes: [
+                    { name: 'سفید صدفی', hex: '#ECECE8' },
+                    { name: 'مشکی مات', hex: '#23262C' }
+                ],
+                img: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۲۱۰۰ وات', energy: 'A+++ (-40%)', noise: '۴۴ دسی‌بل', wifi: 'Miele@home', origin: 'آلمان' },
+                scores: { performance: 99, quietness: 94, efficiency: 98 }
+            },
+            {
+                id: 'bosch-airfryer-s8',
+                name: 'سرخ‌کن بدون روغن دیجیتال بوش سری ۸',
+                brand: 'Bosch',
+                category: 'آشپزخانه هوشمند',
+                price: 24800000,
+                discount: '۱۲٪',
+                energy: 'A++',
+                db: 48,
+                dims: { w: 32, d: 38, h: 34 },
+                warranty: '۳۶ ماه گارانتی VIP نُوا هوم',
+                rating: 4.8,
+                sales: 118,
+                style: 'dark',
+                finishes: [
+                    { name: 'مشکی مات', hex: '#141518' },
+                    { name: 'استیل براق', hex: '#B4B8C0' }
+                ],
+                img: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۲۰۰۰ وات', energy: 'A++', noise: '۴۸ دسی‌بل', wifi: 'Home Connect', origin: 'آلمان' },
+                scores: { performance: 91, quietness: 86, efficiency: 88 }
+            },
+            {
+                id: 'dyson-v15-detect',
+                name: 'جاروبرقی شارژی هوشمند دایسون V15 Detect',
+                brand: 'Dyson',
+                category: 'شستشو و نظافت',
+                price: 42900000,
+                discount: '',
+                energy: 'A+++',
+                db: 58,
+                dims: { w: 25, d: 26, h: 126 },
+                warranty: '۳۶ ماه گارانتی VIP نُوا هوم',
+                rating: 4.9,
+                sales: 108,
+                style: 'dark',
+                finishes: [
+                    { name: 'شامپاینی', hex: '#C8A951' },
+                    { name: 'استیل براق', hex: '#686D76' }
+                ],
+                img: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۶۶۰ وات (۲۴۰ AW)', energy: 'A+++', noise: '۵۸ دسی‌بل', wifi: 'سنسور لیزری هوشمند', origin: 'انگلستان' },
+                scores: { performance: 97, quietness: 78, efficiency: 94 }
+            },
+            {
+                id: 'miele-gen7000-oven',
+                name: 'فر توکار بخارپز و القایی میله Gen 7000',
+                brand: 'Miele',
+                category: 'سرمایشی و توکار',
+                price: 112000000,
+                discount: '',
+                energy: 'A+++',
+                db: 40,
+                dims: { w: 60, d: 57, h: 60 },
+                warranty: '۳۶ ماه گارانتی VIP نُوا هوم',
+                rating: 4.9,
+                sales: 67,
+                style: 'classic',
+                finishes: [
+                    { name: 'مشکی مات', hex: '#121316' },
+                    { name: 'شامپاینی', hex: '#B5912B' }
+                ],
+                img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۳۵۰۰ وات', energy: 'A+++', noise: '۴۰ دسی‌بل', wifi: 'دوربین داخلی FoodView', origin: 'آلمان' },
+                scores: { performance: 98, quietness: 95, efficiency: 95 }
+            },
+            {
+                id: 'bosch-dishwasher-s8',
+                name: 'ماشین ظرفشویی ۱۴ نفره بوش سری ۸ Zeolith',
+                brand: 'Bosch',
+                category: 'آشپزخانه هوشمند',
+                price: 64500000,
+                discount: '۷٪',
+                energy: 'A+++',
+                db: 38,
+                dims: { w: 60, d: 60, h: 85 },
+                warranty: '۳۶ ماه گارانتی VIP نُوا هوم',
+                rating: 4.9,
+                sales: 102,
+                style: 'light',
+                finishes: [
+                    { name: 'استیل براق', hex: '#9BA0A8' },
+                    { name: 'مشکی مات', hex: '#1B1C20' },
+                    { name: 'سفید صدفی', hex: '#F0EFEA' }
+                ],
+                img: 'https://images.unsplash.com/photo-1581622558663-b2e33377dfb2?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۲۴۰۰ وات زئولیت', energy: 'A+++', noise: '۳۸ دسی‌بل', wifi: 'Home Connect', origin: 'آلمان' },
+                scores: { performance: 95, quietness: 98, efficiency: 96 }
+            },
+            {
+                id: 'smeg-stand-mixer',
+                name: 'همزن ایستاده کلکسیونی اسمگ Matte Series',
+                brand: 'Smeg',
+                category: 'قهوه و نوشیدنی',
+                price: 34200000,
+                discount: '۱۰٪',
+                energy: 'A+',
+                db: 46,
+                dims: { w: 22, d: 40, h: 38 },
+                warranty: '۳۶ ماه گارانتی VIP نُوا هوم',
+                rating: 4.8,
+                sales: 91,
+                style: 'classic',
+                finishes: [
+                    { name: 'مشکی مات', hex: '#1B1D21' },
+                    { name: 'سفید صدفی', hex: '#EFECE6' },
+                    { name: 'شامپاینی', hex: '#D4AF37' }
+                ],
+                img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80',
+                specs: { power: '۸۰۰ وات دایرکت', energy: 'A+', noise: '۴۶ دسی‌بل', wifi: 'کنترل سرعت ۱۰ مرحله', origin: 'ایتالیا' },
+                scores: { performance: 89, quietness: 88, efficiency: 86 }
+            }
+        ];
+
+        const FREE_VIP_LIMIT = 20000000;
+        const VIP_SHIP_COST = 450000;
+        const CART_KEY = 'nova_home_v2_cart';
+        const WISH_KEY = 'nova_home_v2_wish';
+
+        /* ============================================================================
+           ۲. وضعیت برنامه (State)
+           ============================================================================ */
+        let cart = [];
+        let wishlist = [];
+        let cardFinishSelection = {}; // { productId: finishIndex }
+        let activeCategory = 'all';
+        let activeBrand = 'all';
+        let maxBudgetM = 160;
+        let searchQuery = '';
+        let sortMode = 'featured';
+        let compareIds = [];
+        let promoCode = '';
+
+        // وضعیت ابزارهای استودیو
+        let bundleSelection = [PRODUCTS[0].id, PRODUCTS[3].id, PRODUCTS[4].id];
+        let oldApplianceGrade = 'old';
+        let advisorStep = 0;
+        let advisorAnswers = {};
+        let instMonths = 6;
+        let instAmount = PRODUCTS[0].price;
+
+        // وضعیت مودال محصول و سفارش
+        let modalProduct = null;
+        let modalFinishIdx = 0;
+        let lastWarrantyData = null;
+        let deliveryStage = 1; // 1 to 4
+
+        function loadStorage() {
+            try {
+                cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+                wishlist = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+                if (!Array.isArray(cart)) cart = [];
+                if (!Array.isArray(wishlist)) wishlist = [];
+            } catch {
+                cart = []; wishlist = [];
+            }
+        }
+
+        function saveCart() {
+            try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+            updateBadges();
+            renderCart();
+        }
+
+        function saveWishlist() {
+            try { localStorage.setItem(WISH_KEY, JSON.stringify(wishlist)); } catch {}
+            updateBadges();
+            renderProducts();
+            renderWishlist();
+        }
+
+        function toFa(num) {
+            return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+        }
+
+        function formatToman(num) {
+            return Math.round(num).toLocaleString('fa-IR') + ' تومان';
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const bar = document.getElementById('toast-bar');
+            document.getElementById('toast-msg').textContent = msg;
+            bar.classList.add('is-shown');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => bar.classList.remove('is-shown'), 2600);
+        }
+
+        function getNoiseMeta(db) {
+            if (db <= 42) return { label: 'فوق‌العاده بی‌صدا', cls: 'bg-emerald-500/15 text-emerald-400', pct: Math.min(100, (db / 70) * 100) };
+            if (db <= 52) return { label: 'آرام و ملایم', cls: 'bg-gold-soft text-gold', pct: Math.min(100, (db / 70) * 100) };
+            return { label: 'استاندارد', cls: 'bg-sky-500/15 text-sky-400', pct: Math.min(100, (db / 70) * 100) };
+        }
+
+        /* ============================================================================
+           ۳. تغییر تم و مدیریت تب‌های استودیوی هوشمند
+           ============================================================================ */
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('nova_home_theme', theme);
+            const isDark = theme === 'dark';
+            document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+            document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+            applyTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+
+        function switchStudioTab(tabName) {
+            document.querySelectorAll('.studio-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(`tab-panel-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.studio-tab').forEach(btn => {
+                const on = btn.dataset.tab === tabName;
+                btn.classList.toggle('btn-gold', on);
+                btn.classList.toggle('font-bold', on);
+                btn.classList.toggle('bg-card', !on);
+                btn.classList.toggle('border', !on);
+                btn.classList.toggle('border-soft', !on);
+                btn.classList.toggle('text-muted', !on);
+            });
+        }
+
+        function openStudioTab(tabName) {
+            switchStudioTab(tabName);
+            document.getElementById('smart-studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        /* ============================================================================
+           ۴. فیلترها، انتخابگر رنگ روی کارت و رندر محصولات
+           ============================================================================ */
+        function focusSearch() {
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('search-input').focus(), 350);
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const on = btn.dataset.cat === cat;
+                btn.classList.toggle('btn-gold', on);
+                btn.classList.toggle('font-bold', on);
+                btn.classList.toggle('bg-elevated', !on);
+                btn.classList.toggle('text-muted', !on);
+            });
+            renderProducts();
+        }
+
+        function setBrand(brand) {
+            activeBrand = brand;
+            document.querySelectorAll('.brand-pill').forEach(btn => {
+                const on = btn.dataset.brand === brand;
+                btn.classList.toggle('bg-gold-soft', on);
+                btn.classList.toggle('text-gold', on);
+                btn.classList.toggle('border-gold', on);
+                btn.classList.toggle('font-bold', on);
+                btn.classList.toggle('bg-elevated', !on);
+                btn.classList.toggle('text-muted', !on);
+                btn.classList.toggle('border-transparent', !on);
+            });
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            maxBudgetM = 160;
+            document.getElementById('search-input').value = '';
+            document.getElementById('budget-slider').value = 160;
+            document.getElementById('budget-label').textContent = 'تا ۱۶۰ میلیون تومان';
+            setCategory('all');
+            setBrand('all');
+        }
+
+        document.getElementById('search-input').addEventListener('input', e => {
+            searchQuery = e.target.value.trim().toLowerCase();
+            renderProducts();
+        });
+        document.getElementById('budget-slider').addEventListener('input', e => {
+            maxBudgetM = parseInt(e.target.value, 10);
+            document.getElementById('budget-label').textContent = `تا ${toFa(maxBudgetM)} میلیون تومان`;
+            renderProducts();
+        });
+        document.getElementById('sort-select').addEventListener('change', e => {
+            sortMode = e.target.value;
+            renderProducts();
+        });
+
+        function selectCardFinish(productId, finishIdx) {
+            cardFinishSelection[productId] = finishIdx;
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const empty = document.getElementById('empty-state');
+
+            let list = PRODUCTS.filter(p => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchBrand = activeBrand === 'all' || p.brand === activeBrand;
+                const matchBudget = p.price <= maxBudgetM * 1000000;
+                const matchSearch = !searchQuery ||
+                    p.name.toLowerCase().includes(searchQuery) ||
+                    p.brand.toLowerCase().includes(searchQuery) ||
+                    p.category.toLowerCase().includes(searchQuery);
+                return matchCat && matchBrand && matchBudget && matchSearch;
+            });
+
+            if (sortMode === 'price-asc') list.sort((a, b) => a.price - b.price);
+            else if (sortMode === 'price-desc') list.sort((a, b) => b.price - a.price);
+            else if (sortMode === 'bestseller') list.sort((a, b) => b.sales - a.sales);
+            else if (sortMode === 'quietest') list.sort((a, b) => a.db - b.db);
+
+            document.getElementById('match-count').textContent = toFa(list.length);
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(p => {
+                const inCompare = compareIds.includes(p.id);
+                const isFav = wishlist.includes(p.id);
+                const fIdx = cardFinishSelection[p.id] || 0;
+                const activeFinish = p.finishes[fIdx] || p.finishes[0];
+
+                return `
+                    <article class="luxury-card rounded-[22px] bg-card border border-soft overflow-hidden shadow-card flex flex-col justify-between group"
+                             style="border-top: 3px solid ${activeFinish.hex};">
+                        <div>
+                            <div onclick="openProductModal('${p.id}')" class="relative aspect-[4/3.5] overflow-hidden img-fallback cursor-pointer">
+                                <img src="${p.img}" alt="${p.name}" loading="lazy"
+                                     onerror="this.style.display='none';"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+
+                                <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                                    <span class="rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-emerald-400 text-[10px] font-bold px-2.5 py-0.5" dir="ltr">${p.energy}</span>
+                                    <span class="rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-white/90 text-[10px] font-bold px-2 py-0.5">${toFa(p.db)} dB</span>
+                                </div>
+
+                                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                    <button type="button" onclick="event.stopPropagation(); toggleWishlist('${p.id}')" aria-label="علاقه‌مندی"
+                                        class="spring-btn w-8 h-8 rounded-full bg-black/65 backdrop-blur-md border border-white/15 flex items-center justify-center cursor-pointer ${isFav ? 'text-rose-400' : 'text-white/80 hover:text-white'}">
+                                        <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                                        </svg>
+                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); toggleCompare('${p.id}')"
+                                        class="spring-btn rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md border cursor-pointer ${
+                                            inCompare ? 'btn-gold border-transparent' : 'bg-black/65 text-white border-white/15 hover:border-gold'
+                                        }">
+                                        ${inCompare ? '✓ مقایسه' : '+ مقایسه'}
+                                    </button>
+                                </div>
+
+                                <div class="absolute bottom-2.5 right-3 left-3 flex items-center justify-between text-white">
+                                    <span class="text-[11px] font-bold tracking-wider text-[#E5C158]" dir="ltr">${p.brand}</span>
+                                    <span class="text-[10px] bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full">${activeFinish.name}</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 space-y-2.5">
+                                <h3 onclick="openProductModal('${p.id}')" class="text-sm sm:text-[15px] font-extrabold text-main hover:text-gold transition-colors cursor-pointer leading-snug line-clamp-2 min-h-[42px]">
+                                    ${p.name}
+                                </h3>
+                                <!-- انتخابگر رنگ زنده روی کارت -->
+                                <div class="flex items-center justify-between text-[11px] text-muted">
+                                    <span>${p.category}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        ${p.finishes.map((f, idx) => `
+                                            <button type="button" onclick="selectCardFinish('${p.id}', ${idx})" title="${f.name}"
+                                                class="w-4 h-4 rounded-full border-2 transition-transform cursor-pointer ${idx === fIdx ? 'border-[var(--gold)] scale-115' : 'border-white/25 hover:scale-110'}"
+                                                style="background:${f.hex}"></button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-4 pt-3 border-t border-soft flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-sm font-black text-main">${formatToman(p.price)}</div>
+                                <div class="text-[10px] text-muted">ابعاد: ${toFa(p.dims.w)}×${toFa(p.dims.d)}×${toFa(p.dims.h)} cm</div>
+                            </div>
+                            <button type="button" onclick="openProductModal('${p.id}')"
+                                class="spring-btn rounded-full bg-gold-soft text-gold hover:bg-[var(--gold)] hover:text-[var(--gold-ink)] text-xs font-bold px-3.5 py-2 cursor-pointer">
+                                جزئیات
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* ============================================================================
+           ۵. ابزار ۱: چک‌کننده ابعاد آشپزخانه (Fit Checker)
+           ============================================================================ */
+        function renderFitChecker() {
+            const w = parseInt(document.getElementById('fit-w').value, 10);
+            const d = parseInt(document.getElementById('fit-d').value, 10);
+            const h = parseInt(document.getElementById('fit-h').value, 10);
+
+            document.getElementById('fit-w-val').textContent = `${toFa(w)} سانتی‌متر`;
+            document.getElementById('fit-d-val').textContent = `${toFa(d)} سانتی‌متر`;
+            document.getElementById('fit-h-val').textContent = `${toFa(h)} سانتی‌متر`;
+
+            document.getElementById('fit-results').innerHTML = PRODUCTS.map(p => {
+                const dw = w - p.dims.w;
+                const dd = d - p.dims.d;
+                const dh = h - p.dims.h;
+                const fits = dw >= 0 && dd >= 0 && dh >= 0;
+                const minMargin = Math.min(dw, dd, dh);
+                const fitPct = Math.min(100, Math.round((p.dims.w / w) * 100));
+
+                return `
+                    <div class="rounded-2xl bg-elevated/70 border ${fits ? 'border-emerald-500/35' : 'border-rose-500/35'} p-3.5 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-bold text-gold" dir="ltr">${p.brand}</div>
+                                <div class="text-xs font-bold text-main truncate">${p.name}</div>
+                            </div>
+                            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${fits ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">
+                                ${fits ? '✓ کاملاً جا می‌شود' : '✕ بزرگ‌تر از فضا'}
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-muted">
+                            ابعاد دستگاه: <strong class="text-main">${toFa(p.dims.w)} × ${toFa(p.dims.d)} × ${toFa(p.dims.h)}</strong> سانتی‌متر
+                        </div>
+                        <div class="h-1.5 rounded-full bg-card overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-300 ${fits ? 'bg-emerald-400' : 'bg-rose-400'}" style="width:${fits ? fitPct : 100}%"></div>
+                        </div>
+                        <div class="text-[10px] ${fits ? 'text-emerald-400' : 'text-rose-400'} font-semibold">
+                            ${fits ? `فضای آزاد باقی‌مانده: +${toFa(minMargin)} سانتی‌متر` : `کمبود فضا: ${toFa(Math.abs(minMargin))} سانتی‌متر`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ============================================================================
+           ۶. ابزار ۲: پکیج‌ساز هوشمند (Bundle Builder - 12% Discount)
+           ============================================================================ */
+        function renderBundleBuilder() {
+            const slotTitles = ['دستگاه اول (اصلی)', 'دستگاه دوم (مکمل)', 'دستگاه سوم (هوشمند)'];
+            document.getElementById('bundle-slots').innerHTML = bundleSelection.map((pid, idx) => {
+                const p = PRODUCTS.find(x => x.id === pid) || PRODUCTS[0];
+                return `
+                    <div class="rounded-2xl bg-elevated/75 border border-soft p-3.5 space-y-3">
+                        <div class="text-[11px] font-bold text-gold">${slotTitles[idx]}</div>
+                        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';" class="w-full h-28 rounded-xl object-cover img-fallback">
+                        <select onchange="changeBundleSlot(${idx}, this.value)"
+                            class="w-full rounded-xl bg-card border border-soft focus:border-gold px-2.5 py-2 text-xs font-bold text-main focus:outline-none cursor-pointer">
+                            ${PRODUCTS.map(item => `<option value="${item.id}" ${item.id === pid ? 'selected' : ''}>${item.name}</option>`).join('')}
+                        </select>
+                        <div class="text-xs font-black text-main">${formatToman(p.price)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const orig = bundleSelection.reduce((s, id) => s + ((PRODUCTS.find(x => x.id === id) || {}).price || 0), 0);
+            const save = Math.round(orig * 0.12);
+            const finalP = orig - save;
+
+            document.getElementById('bnd-orig').textContent = formatToman(orig);
+            document.getElementById('bnd-save').textContent = formatToman(save);
+            document.getElementById('bnd-final').textContent = formatToman(finalP);
+        }
+
+        function changeBundleSlot(idx, newId) {
+            bundleSelection[idx] = newId;
+            renderBundleBuilder();
+        }
+
+        function addBundleToCart() {
+            bundleSelection.forEach(id => {
+                const p = PRODUCTS.find(x => x.id === id);
+                if (!p) return;
+                const discountedUnit = Math.round(p.price * 0.88);
+                addToCart({
+                    key: `${p.id}__${p.finishes[0].name}__bundle12`,
+                    id: p.id,
+                    name: p.name,
+                    img: p.img,
+                    finish: p.finishes[0].name,
+                    paymentMode: 'پکیج ویژه (۱۲٪ تخفیف)',
+                    unitPrice: discountedUnit,
+                    qty: 1
+                }, true);
+            });
+            showToast('پکیج ۳ عددی با ۱۲٪ تخفیف به سبد خرید اضافه شد 🎁');
+            openCartDrawer();
+        }
+
+        /* ============================================================================
+           ۷. ابزار ۳: ماشین‌حساب صرفه‌جویی برق و آب
+           ============================================================================ */
+        function setOldGrade(g) {
+            oldApplianceGrade = g;
+            document.querySelectorAll('.grade-btn').forEach(btn => {
+                const on = btn.dataset.grade === g;
+                btn.classList.toggle('btn-gold', on);
+                btn.classList.toggle('border-transparent', on);
+                btn.classList.toggle('bg-elevated', !on);
+                btn.classList.toggle('border-soft', !on);
+                btn.classList.toggle('text-main', !on);
+            });
+            renderSavings();
+        }
+
+        function renderSavings() {
+            const fam = parseInt(document.getElementById('sav-fam').value, 10);
+            document.getElementById('sav-fam-val').textContent = fam === 6 ? '۶+ نفر' : `${toFa(fam)} نفر`;
+
+            const mult = oldApplianceGrade === 'old' ? 1.45 : 0.85;
+            const kwh = Math.round(fam * 195 * mult);
+            const water = Math.round(fam * 2600 * mult);
+            const co2 = Math.round(kwh * 0.42);
+            const money = Math.round(kwh * 1850 + water * 140);
+
+            document.getElementById('sav-kwh').textContent = `${toFa(kwh.toLocaleString('en-US'))} کیلووات‌ساعت`;
+            document.getElementById('sav-water').textContent = `${toFa(water.toLocaleString('en-US'))} لیتر`;
+            document.getElementById('sav-co2').textContent = `${toFa(co2)} کیلوگرم`;
+            document.getElementById('sav-money').textContent = formatToman(money);
+
+            document.getElementById('sav-kwh-bar').style.width = `${Math.min(100, (kwh / 1700) * 100)}%`;
+            document.getElementById('sav-water-bar').style.width = `${Math.min(100, (water / 23000) * 100)}%`;
+            document.getElementById('sav-co2-bar').style.width = `${Math.min(100, (co2 / 720) * 100)}%`;
+        }
+
+        /* ============================================================================
+           ۸. ابزار ۴: مشاور هوشمند خرید (آزمون ۳ مرحله‌ای)
+           ============================================================================ */
+        const ADVISOR_STEPS = [
+            {
+                key: 'size',
+                q: 'مرحله ۱ از ۳: جمعیت خانواده شما چند نفر است؟',
+                opts: [
+                    { val: 'small', label: '۱ تا ۲ نفر (جمع‌وجور و مدرن)' },
+                    { val: 'medium', label: '۳ تا ۴ نفر (خانواده استاندارد)' },
+                    { val: 'large', label: '۵ نفر به بالا (پرجمعیت)' }
+                ]
+            },
+            {
+                key: 'style',
+                q: 'مرحله ۲ از ۳: سبک دکوراسیون آشپزخانه شما چیست؟',
+                opts: [
+                    { val: 'dark', label: 'تاریک و فوق‌مدرن (مشکی و گرافیت)' },
+                    { val: 'light', label: 'مینیمال روشن (سفید و استیل)' },
+                    { val: 'classic', label: 'کلاسیک لوکس (شامپاینی و برنز)' }
+                ]
+            },
+            {
+                key: 'priority',
+                q: 'مرحله ۳ از ۳: مهم‌ترین اولویت شما در انتخاب دستگاه چیست؟',
+                opts: [
+                    { val: 'quiet', label: 'بی‌صدا بودن و آرامش محیط' },
+                    { val: 'energy', label: 'حداکثر صرفه‌جویی برق و آب (A+++)' },
+                    { val: 'smart', label: 'تکنولوژی، هوشمندی و طراحی خاص' }
+                ]
+            }
+        ];
+
+        function renderAdvisor() {
+            const box = document.getElementById('advisor-box');
+            if (advisorStep < ADVISOR_STEPS.length) {
+                const st = ADVISOR_STEPS[advisorStep];
+                box.innerHTML = `
+                    <div class="space-y-4 text-center">
+                        <span class="inline-block rounded-full bg-gold-soft text-gold text-xs font-bold px-3.5 py-1">آزمون مشاور هوشمند نُوا</span>
+                        <h3 class="text-lg sm:text-xl font-black text-main">${st.q}</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            ${st.opts.map(o => `
+                                <button type="button" onclick="answerAdvisor('${st.key}', '${o.val}')"
+                                    class="spring-btn rounded-2xl bg-elevated hover:bg-gold-soft border border-soft hover:border-gold p-4 text-xs sm:text-sm font-bold text-main cursor-pointer">
+                                    ${o.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                // امتیازدهی هوشمند به محصولات
+                const scored = PRODUCTS.map(p => {
+                    let score = 78;
+                    if (p.style === advisorAnswers.style) score += 10;
+                    if (advisorAnswers.priority === 'quiet' && p.db <= 44) score += 9;
+                    if (advisorAnswers.priority === 'energy' && p.energy === 'A+++') score += 9;
+                    if (advisorAnswers.priority === 'smart' && p.scores.performance >= 95) score += 9;
+                    if (advisorAnswers.size === 'large' && (p.id.includes('lg') || p.id.includes('miele'))) score += 3;
+                    return { p, match: Math.min(99, score) };
+                }).sort((a, b) => b.match - a.match).slice(0, 2);
+
+                box.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base sm:text-lg font-black text-main">✦ برترین پیشنهادهای اختصاصی برای شما</h3>
+                            <button type="button" onclick="resetAdvisor()" class="text-xs font-bold text-gold cursor-pointer">آزمون مجدد ↺</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${scored.map(({ p, match }) => `
+                                <div class="rounded-2xl bg-elevated/80 border border-gold p-4 space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-gold" dir="ltr">${p.brand}</span>
+                                        <span class="rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-black px-3 py-0.5">${toFa(match)}٪ تطابق</span>
+                                    </div>
+                                    <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';" class="w-full h-36 rounded-xl object-cover img-fallback">
+                                    <h4 class="text-sm font-black text-main leading-snug">${p.name}</h4>
+                                    <div class="text-sm font-extrabold text-gold">${formatToman(p.price)}</div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button type="button" onclick="openProductModal('${p.id}')" class="spring-btn rounded-full bg-card border border-soft text-main text-xs font-bold py-2.5 cursor-pointer">جزئیات</button>
+                                        <button type="button" onclick="quickAddProduct('${p.id}')" class="spring-btn rounded-full btn-gold text-xs font-black py-2.5 cursor-pointer">افزودن به سبد</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function answerAdvisor(key, val) {
+            advisorAnswers[key] = val;
+            advisorStep++;
+            renderAdvisor();
+        }
+        function resetAdvisor() {
+            advisorStep = 0;
+            advisorAnswers = {};
+            renderAdvisor();
+        }
+
+        /* ============================================================================
+           ۹. ابزار ۵: مقایسه فنی دو محصول کنار هم
+           ============================================================================ */
+        function initCompareSelectors() {
+            const selA = document.getElementById('cmp-select-a');
+            const selB = document.getElementById('cmp-select-b');
+            const opts = PRODUCTS.map(p => `<option value="${p.id}">${p.name} (${p.brand})</option>`).join('');
+            selA.innerHTML = opts;
+            selB.innerHTML = opts;
+            selA.value = PRODUCTS[2].id;
+            selB.value = PRODUCTS[1].id;
+            renderComparison();
+        }
+
+        function toggleCompare(id) {
+            if (compareIds.includes(id)) {
+                compareIds = compareIds.filter(x => x !== id);
+                showToast('از لیست مقایسه حذف شد');
+            } else {
+                if (compareIds.length >= 2) compareIds.shift();
+                compareIds.push(id);
+                showToast('به لیست مقایسه فنی اضافه شد');
+            }
+            if (compareIds.length >= 1) document.getElementById('cmp-select-a').value = compareIds[0];
+            if (compareIds.length === 2) {
+                document.getElementById('cmp-select-b').value = compareIds[1];
+                renderComparison();
+            }
+            syncCompareDock();
+            renderProducts();
+        }
+
+        function syncCompareDock() {
+            const dock = document.getElementById('compare-dock');
+            if (compareIds.length === 0) {
+                dock.classList.remove('is-shown');
+                return;
+            }
+            const names = compareIds.map(id => (PRODUCTS.find(p => p.id === id) || {}).brand).join(' و ');
+            document.getElementById('dock-text').textContent = `${toFa(compareIds.length)} محصول برای مقایسه (${names})`;
+            dock.classList.add('is-shown');
+        }
+
+        function clearCompareList() {
+            compareIds = [];
+            syncCompareDock();
+            renderProducts();
+        }
+
+        function renderComparison() {
+            const a = PRODUCTS.find(p => p.id === document.getElementById('cmp-select-a').value) || PRODUCTS[0];
+            const b = PRODUCTS.find(p => p.id === document.getElementById('cmp-select-b').value) || PRODUCTS[1];
+
+            const metrics = [
+                { key: 'performance', label: 'قدرت و کیفیت عملکرد' },
+                { key: 'quietness', label: 'کم‌صدایی و آرامش محیط' },
+                { key: 'efficiency', label: 'بهره‌وری و مصرف انرژی' }
+            ];
+
+            document.getElementById('comparison-board').innerHTML = `
+                <div class="grid grid-cols-2 gap-4">
+                    ${[a, b].map(item => `
+                        <div class="rounded-2xl bg-elevated/80 border border-soft p-3.5 flex flex-col sm:flex-row items-center gap-3">
+                            <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none';" class="w-16 h-16 rounded-xl object-cover img-fallback shrink-0">
+                            <div class="text-center sm:text-right min-w-0">
+                                <span class="text-[11px] font-bold text-gold" dir="ltr">${item.brand}</span>
+                                <h4 class="text-xs font-black text-main line-clamp-2">${item.name}</h4>
+                                <div class="text-xs font-extrabold text-main mt-1">${formatToman(item.price)}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="space-y-4 rounded-2xl bg-elevated/50 border border-soft p-4">
+                    ${metrics.map(m => {
+                        const va = a.scores[m.key], vb = b.scores[m.key];
+                        const winA = va > vb, winB = vb > va;
+                        return `
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-main">${m.label}</span>
+                                    <span class="text-[11px] text-gold">${winA ? `🏆 برنده: ${a.brand}` : (winB ? `🏆 برنده: ${b.brand}` : 'برابر')}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <div class="flex justify-between text-[11px] mb-1"><span class="text-muted" dir="ltr">${a.brand}</span><span class="${winA ? 'text-gold font-extrabold' : 'text-main'}">${toFa(va)}٪</span></div>
+                                        <div class="h-2 rounded-full bg-card overflow-hidden"><div class="h-full rounded-full ${winA ? 'bg-[var(--gold)]' : 'bg-white/30'}" style="width:${va}%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[11px] mb-1"><span class="text-muted" dir="ltr">${b.brand}</span><span class="${winB ? 'text-gold font-extrabold' : 'text-main'}">${toFa(vb)}٪</span></div>
+                                        <div class="h-2 rounded-full bg-card overflow-hidden"><div class="h-full rounded-full ${winB ? 'bg-[var(--gold)]' : 'bg-white/30'}" style="width:${vb}%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-soft">
+                    <table class="w-full text-xs text-right">
+                        <tbody class="divide-y divide-[var(--border-soft)]">
+                            <tr class="bg-card/60"><td class="p-3 text-muted">رده انرژی</td><td class="p-3 font-bold text-emerald-400" dir="ltr">${a.energy}</td><td class="p-3 font-bold text-emerald-400" dir="ltr">${b.energy}</td></tr>
+                            <tr class="bg-card/60"><td class="p-3 text-muted">سطح صدا</td><td class="p-3 font-bold text-main">${toFa(a.db)} دسی‌بل</td><td class="p-3 font-bold text-main">${toFa(b.db)} دسی‌بل</td></tr>
+                            <tr class="bg-card/60"><td class="p-3 text-muted">ابعاد (cm)</td><td class="p-3 font-bold text-main">${toFa(a.dims.w)}×${toFa(a.dims.d)}×${toFa(a.dims.h)}</td><td class="p-3 font-bold text-main">${toFa(b.dims.w)}×${toFa(b.dims.d)}×${toFa(b.dims.h)}</td></tr>
+                            <tr class="bg-card/60"><td class="p-3 text-muted">توان مصرفی</td><td class="p-3 font-bold text-main">${a.specs.power}</td><td class="p-3 font-bold text-main">${b.specs.power}</td></tr>
+                            <tr class="bg-card/60"><td class="p-3 text-muted">کشور سازنده</td><td class="p-3 font-bold text-main">${a.specs.origin}</td><td class="p-3 font-bold text-main">${b.specs.origin}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        /* ============================================================================
+           ۱۰. ابزار ۶: محاسبه‌گر خرید اقساطی
+           ============================================================================ */
+        function initInstallmentCalculator() {
+            const sel = document.getElementById('inst-product');
+            sel.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name} — ${formatToman(p.price)}</option>`).join('');
+            sel.value = PRODUCTS[0].id;
+            instAmount = PRODUCTS[0].price;
+            document.getElementById('inst-custom-amount').value = instAmount;
+            setInstMonths(6);
+        }
+
+        function onInstProductChange() {
+            const p = PRODUCTS.find(x => x.id === document.getElementById('inst-product').value);
+            if (!p) return;
+            instAmount = p.price;
+            document.getElementById('inst-custom-amount').value = instAmount;
+            calculateInstallment();
+        }
+
+        function onInstCustomInput() {
+            const val = parseInt(document.getElementById('inst-custom-amount').value, 10);
+            if (!isNaN(val) && val > 0) { instAmount = val; calculateInstallment(); }
+        }
+
+        function setInstMonths(m) {
+            instMonths = m;
+            document.querySelectorAll('.inst-month-btn').forEach(btn => {
+                const on = parseInt(btn.dataset.months, 10) === m;
+                btn.classList.toggle('btn-gold', on);
+                btn.classList.toggle('border-transparent', on);
+                btn.classList.toggle('bg-elevated', !on);
+                btn.classList.toggle('text-main', !on);
+                btn.classList.toggle('border-soft', !on);
+            });
+            calculateInstallment();
+        }
+
+        function calculateInstallment() {
+            const downPct = parseInt(document.getElementById('inst-down-slider').value, 10);
+            document.getElementById('inst-down-pct-label').textContent = toFa(downPct) + '٪';
+
+            const downPayment = Math.round(instAmount * (downPct / 100));
+            const principal = Math.max(0, instAmount - downPayment);
+            const rate = instMonths === 6 ? 0 : (instMonths === 12 ? 0.015 : (instMonths === 18 ? 0.017 : 0.019));
+            const fee = Math.round(principal * rate * instMonths);
+            const total = downPayment + principal + fee;
+            const monthly = Math.round((principal + fee) / instMonths);
+
+            document.getElementById('inst-monthly').textContent = formatToman(monthly);
+            document.getElementById('inst-down-val').textContent = formatToman(downPayment);
+            document.getElementById('inst-fee-val').textContent = fee === 0 ? '۰ تومان (رایگان)' : formatToman(fee);
+            document.getElementById('inst-total-val').textContent = formatToman(total);
+            document.getElementById('inst-badge').textContent = instMonths === 6 ? 'طرح ۶ ماهه بدون کارمزد VIP' : `طرح ${toFa(instMonths)} ماهه`;
+        }
+
+        function addInstallmentPlanToCart() {
+            const p = PRODUCTS.find(x => x.id === document.getElementById('inst-product').value) || PRODUCTS[0];
+            addToCart({
+                key: `${p.id}__${p.finishes[0].name}__inst${instMonths}`,
+                id: p.id, name: p.name, img: p.img,
+                finish: p.finishes[0].name,
+                paymentMode: `اقساطی ${toFa(instMonths)} ماهه`,
+                unitPrice: p.price, qty: 1
+            });
+            openCartDrawer();
+        }
+
+        /* ============================================================================
+           ۱۱. مودال جزئیات محصول + شبیه‌ساز سطح صدا
+           ============================================================================ */
+        function openProductModal(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            modalProduct = p;
+            modalFinishIdx = cardFinishSelection[p.id] || 0;
+
+            const img = document.getElementById('pm-img');
+            img.style.display = 'block';
+            img.src = p.img;
+            document.getElementById('pm-energy').textContent = p.energy;
+            document.getElementById('pm-brand').textContent = p.brand;
+            document.getElementById('pm-cat').textContent = p.category;
+            document.getElementById('pm-name').textContent = p.name;
+            document.getElementById('pm-warranty').textContent = p.warranty;
+            document.getElementById('pm-price').textContent = formatToman(p.price);
+
+            // شبیه‌ساز سطح صدا
+            const nm = getNoiseMeta(p.db);
+            document.getElementById('pm-db-num').textContent = `${toFa(p.db)} دسی‌بل`;
+            const badge = document.getElementById('pm-db-badge');
+            badge.textContent = nm.label;
+            badge.className = `rounded-full text-[10px] font-bold px-2.5 py-0.5 ${nm.cls}`;
+            document.getElementById('pm-db-bar').style.width = `${nm.pct}%`;
+
+            renderModalFinishes();
+
+            document.getElementById('pm-specs').innerHTML = `
+                <div class="rounded-xl bg-elevated/80 border border-soft p-2.5"><div class="text-[10px] text-muted">توان مصرفی</div><div class="font-bold text-main mt-0.5">${p.specs.power}</div></div>
+                <div class="rounded-xl bg-elevated/80 border border-soft p-2.5"><div class="text-[10px] text-muted">ابعاد (عرض×عمق×ارتفاع)</div><div class="font-bold text-main mt-0.5">${toFa(p.dims.w)}×${toFa(p.dims.d)}×${toFa(p.dims.h)} cm</div></div>
+                <div class="rounded-xl bg-elevated/80 border border-soft p-2.5"><div class="text-[10px] text-muted">اتصال هوشمند</div><div class="font-bold text-main mt-0.5">${p.specs.wifi}</div></div>
+                <div class="rounded-xl bg-elevated/80 border border-soft p-2.5"><div class="text-[10px] text-muted">کشور سازنده</div><div class="font-bold text-main mt-0.5">${p.specs.origin}</div></div>
+            `;
+
+            document.getElementById('product-modal').classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderModalFinishes() {
+            if (!modalProduct) return;
+            document.getElementById('pm-finish-label').textContent = modalProduct.finishes[modalFinishIdx].name;
+            document.getElementById('pm-finishes').innerHTML = modalProduct.finishes.map((f, idx) => `
+                <button type="button" onclick="selectModalFinish(${idx})"
+                    class="spring-btn flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer ${
+                        idx === modalFinishIdx ? 'bg-gold-soft border-gold text-gold' : 'bg-elevated border-soft text-main'
+                    }">
+                    <span class="w-3.5 h-3.5 rounded-full border border-white/25" style="background:${f.hex}"></span>
+                    <span>${f.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectModalFinish(idx) {
+            modalFinishIdx = idx;
+            if (modalProduct) cardFinishSelection[modalProduct.id] = idx;
+            renderModalFinishes();
+            renderProducts();
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        function addModalProductToCart() {
+            if (!modalProduct) return;
+            const finishName = modalProduct.finishes[modalFinishIdx].name;
+            addToCart({
+                key: `${modalProduct.id}__${finishName}__cash`,
+                id: modalProduct.id, name: modalProduct.name, img: modalProduct.img,
+                finish: finishName, paymentMode: 'نقدی', unitPrice: modalProduct.price, qty: 1
+            });
+            closeProductModal();
+        }
+
+        function quickAddProduct(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            const f = p.finishes[cardFinishSelection[id] || 0] || p.finishes[0];
+            addToCart({
+                key: `${p.id}__${f.name}__cash`,
+                id: p.id, name: p.name, img: p.img,
+                finish: f.name, paymentMode: 'نقدی', unitPrice: p.price, qty: 1
+            });
+        }
+
+        function jumpToInstallmentFromModal() {
+            if (!modalProduct) return;
+            const pid = modalProduct.id;
+            closeProductModal();
+            document.getElementById('inst-product').value = pid;
+            onInstProductChange();
+            openStudioTab('installment');
+        }
+
+        /* ============================================================================
+           ۱۲. علاقه‌مندی‌ها (Wishlist Drawer)
+           ============================================================================ */
+        function toggleWishlist(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(x => x !== id);
+                showToast('از علاقه‌مندی‌ها حذف شد');
+            } else {
+                wishlist.push(id);
+                showToast('به علاقه‌مندی‌ها اضافه شد');
+            }
+            saveWishlist();
+        }
+
+        function renderWishlist() {
+            const box = document.getElementById('wishlist-items');
+            document.getElementById('wish-count-sub').textContent = `${toFa(wishlist.length)} محصول ذخیره شده`;
+            if (!wishlist.length) {
+                box.innerHTML = `<div class="text-center py-12 text-xs text-muted">هنوز محصولی به لیست علاقه‌مندی‌ها اضافه نکرده‌اید.</div>`;
+                return;
+            }
+            box.innerHTML = wishlist.map(id => {
+                const p = PRODUCTS.find(x => x.id === id);
+                if (!p) return '';
+                return `
+                    <div class="rounded-2xl bg-elevated/80 border border-soft p-3 flex items-center gap-3">
+                        <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';" class="w-14 h-14 rounded-xl object-cover img-fallback shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-bold text-main truncate">${p.name}</div>
+                            <div class="text-xs font-black text-gold mt-1">${formatToman(p.price)}</div>
+                        </div>
+                        <div class="flex flex-col gap-1.5 shrink-0">
+                            <button type="button" onclick="quickAddProduct('${p.id}'); closeWishlistDrawer(); openCartDrawer();" class="rounded-full btn-gold text-[10px] font-black px-3 py-1.5 cursor-pointer">به سبد</button>
+                            <button type="button" onclick="toggleWishlist('${p.id}')" class="rounded-full bg-card text-muted text-[10px] py-1 cursor-pointer">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openWishlistDrawer() {
+            renderWishlist();
+            document.getElementById('wishlist-drawer').classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeWishlistDrawer() {
+            document.getElementById('wishlist-drawer').classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        /* ============================================================================
+           ۱۳. سبد خرید، کارت گارانتی دیجیتال (PNG) و رهگیری ارسال VIP
+           ============================================================================ */
+        function addToCart(item, silent = false) {
+            const existing = cart.find(c => c.key === item.key);
+            if (existing) existing.qty += item.qty;
+            else cart.push(item);
+            saveCart();
+            if (!silent) showToast(`«${item.name}» به سبد خرید اضافه شد`);
+        }
+
+        function changeCartQty(key, delta) {
+            const item = cart.find(c => c.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(c => c.key !== key);
+            saveCart();
+        }
+
+        function removeCartItem(key) {
+            cart = cart.filter(c => c.key !== key);
+            saveCart();
+        }
+
+        function updateBadges() {
+            const cCount = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-badge').textContent = toFa(cCount);
+            document.getElementById('mob-cart-badge').textContent = toFa(cCount);
+
+            const wCount = wishlist.length;
+            const wb = document.getElementById('wish-badge');
+            const mwb = document.getElementById('mob-wish-badge');
+            wb.textContent = toFa(wCount);
+            mwb.textContent = toFa(wCount);
+            wb.classList.toggle('hidden', wCount === 0);
+            mwb.classList.toggle('hidden', wCount === 0);
+        }
+
+        function getCartTotals() {
+            const subtotal = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+            const rate = promoCode === 'VIP15' ? 0.15 : (promoCode === 'NOVA10' ? 0.10 : 0);
+            const discount = Math.round(subtotal * rate);
+            const after = Math.max(0, subtotal - discount);
+            const shipping = (after === 0 || after >= FREE_VIP_LIMIT) ? 0 : VIP_SHIP_COST;
+            return { subtotal, discount, rate, shipping, total: after + shipping };
+        }
+
+        function applyPromo() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            const msg = document.getElementById('promo-msg');
+            msg.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+            if (code === 'NOVA10' || code === 'VIP15') {
+                promoCode = code;
+                msg.textContent = `کد تخفیف ${code} (${code === 'VIP15' ? '۱۵٪' : '۱۰٪'}) اعمال شد ✓`;
+                msg.classList.add('text-emerald-400');
+                showToast('کد تخفیف اعمال شد');
+            } else {
+                promoCode = '';
+                msg.textContent = 'کد معتبر نیست (کدهای فعال: NOVA10 و VIP15)';
+                msg.classList.add('text-rose-400');
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-count-sub').textContent = `${toFa(count)} کالا در سبد`;
+
+            const { subtotal, discount, rate, shipping, total } = getCartTotals();
+            const pct = Math.min(100, (subtotal / FREE_VIP_LIMIT) * 100);
+            document.getElementById('vip-ship-bar').style.width = `${pct}%`;
+            const rem = FREE_VIP_LIMIT - subtotal;
+            document.getElementById('vip-ship-msg').innerHTML = (rem <= 0 && subtotal > 0)
+                ? `<span class="text-gold">✦ ارسال و نصب VIP شما کاملاً رایگان شد!</span>`
+                : `فقط <strong class="text-gold">${formatToman(Math.max(0, rem))}</strong> تا ارسال و نصب VIP رایگان`;
+
+            if (!cart.length) {
+                footer.classList.add('hidden');
+                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-2"><div class="text-3xl text-gold">✦</div><h4 class="text-sm font-bold text-main">سبد خرید شما خالی است</h4></div>`;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="rounded-2xl bg-elevated/80 border border-soft p-3 flex items-center gap-3">
+                    <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none';" class="w-14 h-14 rounded-xl object-cover img-fallback shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-xs font-bold text-main truncate">${item.name}</h4>
+                            <button type="button" onclick="removeCartItem('${item.key}')" class="text-muted hover:text-rose-400 text-xs cursor-pointer">✕</button>
+                        </div>
+                        <div class="flex items-center gap-1.5 mt-1 text-[10px]">
+                            <span class="text-muted">${item.finish}</span>
+                            <span class="rounded-full bg-gold-soft text-gold font-bold px-2 py-0.5">${item.paymentMode}</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs font-black text-main">${formatToman(item.unitPrice * item.qty)}</span>
+                            <div class="flex items-center gap-1.5 rounded-full bg-card border border-soft px-2 py-0.5">
+                                <button type="button" onclick="changeCartQty('${item.key}', -1)" class="w-5 h-5 text-xs font-bold text-main cursor-pointer">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${toFa(item.qty)}</span>
+                                <button type="button" onclick="changeCartQty('${item.key}', 1)" class="w-5 h-5 text-xs font-bold text-main cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('c-subtotal').textContent = formatToman(subtotal);
+            document.getElementById('c-disc-row').classList.toggle('hidden', discount === 0);
+            document.getElementById('c-disc-label').textContent = `تخفیف ${promoCode} (${toFa(Math.round(rate * 100))}٪)`;
+            document.getElementById('c-disc-val').textContent = `- ${formatToman(discount)}`;
+            document.getElementById('c-ship').textContent = shipping === 0 ? 'رایگان (VIP)' : formatToman(shipping);
+            document.getElementById('c-total').textContent = formatToman(total);
+        }
+
+        function openCartDrawer() {
+            renderCart();
+            document.getElementById('cart-drawer').classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        function openCheckoutModal() {
+            closeCartDrawer();
+            const { total } = getCartTotals();
+            document.getElementById('co-total-preview').textContent = formatToman(total);
+            document.getElementById('co-error').classList.add('hidden');
+            document.getElementById('co-form-view').classList.remove('hidden');
+            document.getElementById('co-success-view').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        function renderDeliveryTracker() {
+            const stages = [
+                { n: 1, title: 'تایید سفارش' },
+                { n: 2, title: 'کنترل کیفیت و پلمپ' },
+                { n: 3, title: 'ارسال تخصصی' },
+                { n: 4, title: 'نصب رایگان VIP' }
+            ];
+            document.getElementById('tracker-bar').style.width = `${(deliveryStage / 4) * 100}%`;
+            document.getElementById('tracker-steps').innerHTML = stages.map(s => {
+                const done = s.n <= deliveryStage;
+                return `
+                    <div class="space-y-1">
+                        <div class="w-5 h-5 mx-auto rounded-full flex items-center justify-center text-[10px] font-bold ${done ? 'btn-gold' : 'bg-card text-muted border border-soft'}">
+                            ${done ? '✓' : toFa(s.n)}
+                        </div>
+                        <div class="${done ? 'text-main font-bold' : 'text-muted'} leading-tight">${s.title}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function advanceDeliveryStage() {
+            deliveryStage = deliveryStage >= 4 ? 1 : deliveryStage + 1;
+            renderDeliveryTracker();
+        }
+
+        function confirmOrder() {
+            const buyer = document.getElementById('co-name').value.trim();
+            const phone = document.getElementById('co-phone').value.trim();
+            const addr = document.getElementById('co-address').value.trim();
+            const err = document.getElementById('co-error');
+
+            if (!buyer || phone.length < 10 || !addr) {
+                err.textContent = 'لطفاً نام، شماره تماس معتبر و آدرس را کامل وارد کنید.';
+                err.classList.remove('hidden');
+                return;
+            }
+
+            const { total } = getCartTotals();
+            const serial = `NV-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            const itemsSummary = cart.map(i => `${i.name} (${i.finish})`).join(' + ');
+
+            lastWarrantyData = { buyer, serial, itemsSummary, totalText: formatToman(total) };
+            deliveryStage = 1;
+
+            document.getElementById('wc-buyer').textContent = buyer;
+            document.getElementById('wc-serial').textContent = serial;
+            document.getElementById('wc-items').textContent = itemsSummary;
+            document.getElementById('wc-total').textContent = formatToman(total);
+
+            renderDeliveryTracker();
+            document.getElementById('co-form-view').classList.add('hidden');
+            document.getElementById('co-success-view').classList.remove('hidden');
+        }
+
+        async function downloadWarrantyPNG() {
+            if (!lastWarrantyData) return;
+            try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch {}
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1000;
+            canvas.height = 620;
+            const ctx = canvas.getContext('2d');
+
+            // پس‌زمینه متالیک
+            const grad = ctx.createLinearGradient(0, 0, 1000, 620);
+            grad.addColorStop(0, '#16181F');
+            grad.addColorStop(0.6, '#0B0C10');
+            grad.addColorStop(1, '#1C170F');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 1000, 620);
+
+            // کادر طلایی
+            ctx.strokeStyle = '#D4AF37';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(32, 32, 936, 556);
+
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#E5C158';
+            ctx.font = '900 40px Vazirmatn, sans-serif';
+            ctx.fillText('کارت گارانتی دیجیتال نُوا هوم', 920, 110);
+
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = '700 22px Vazirmatn, sans-serif';
+            ctx.fillText('36 MONTHS VIP WARRANTY', 80, 105);
+
+            ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(80, 150); ctx.lineTo(920, 150); ctx.stroke();
+
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#989CA6';
+            ctx.font = '500 22px Vazirmatn, sans-serif';
+            ctx.fillText('نام خریدار:', 920, 220);
+            ctx.fillStyle = '#F5F5F7';
+            ctx.font = '800 30px Vazirmatn, sans-serif';
+            ctx.fillText(lastWarrantyData.buyer, 920, 265);
+
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#989CA6';
+            ctx.font = '500 20px Vazirmatn, sans-serif';
+            ctx.fillText('SERIAL NUMBER', 80, 220);
+            ctx.fillStyle = '#E5C158';
+            ctx.font = '800 30px Vazirmatn, sans-serif';
+            ctx.fillText(lastWarrantyData.serial, 80, 265);
+
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#989CA6';
+            ctx.font = '500 22px Vazirmatn, sans-serif';
+            ctx.fillText('اقلام تحت پوشش:', 920, 350);
+            ctx.fillStyle = '#F5F5F7';
+            ctx.font = '700 24px Vazirmatn, sans-serif';
+            const shortItems = lastWarrantyData.itemsSummary.length > 68 ? lastWarrantyData.itemsSummary.slice(0, 68) + '...' : lastWarrantyData.itemsSummary;
+            ctx.fillText(shortItems, 920, 395);
+
+            ctx.fillStyle = '#E5C158';
+            ctx.font = '800 26px Vazirmatn, sans-serif';
+            ctx.fillText(`مبلغ سفارش: ${lastWarrantyData.totalText}  •  نصب و راه‌اندازی رایگان VIP`, 920, 520);
+
+            const link = document.createElement('a');
+            link.download = `nova-home-warranty-${lastWarrantyData.serial}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('کارت گارانتی دیجیتال ذخیره شد ✓');
+        }
+
+        function finishAndReset() {
+            cart = [];
+            promoCode = '';
+            saveCart();
+            closeCheckoutModal();
+            showToast('سفارش شما ثبت شد ✓');
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeWishlistDrawer();
+                closeCartDrawer();
+                closeCheckoutModal();
+            }
+        });
+
+        /* ============================================================================
+           ۱۴. راه‌اندازی اولیه
+           ============================================================================ */
+        applyTheme(localStorage.getItem('nova_home_theme') || 'dark');
+        loadStorage();
+        updateBadges();
+        renderProducts();
+        renderFitChecker();
+        renderBundleBuilder();
+        renderSavings();
+        renderAdvisor();
+        initCompareSelectors();
+        initInstallmentCalculator();
+        renderCart();
+        renderWishlist();
+    </script>
+</body>
+</html>
+```
